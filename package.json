@@ -1,0 +1,78 @@
+{
+  "name": "hts-vscode",
+  "displayName": "HTS - Hyper Template Script",
+  "description": "Language support for .hts files - syntax highlighting, intellisense, and LSP integration",
+  "version": "0.1.0",
+  "publisher": "hts-runner",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Language Packs"
+  ],
+  "activationEvents": [
+    "onLanguage:hts",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "workspaceContains:**/hts-press.js",
+    "workspaceContains:**/hts.toml"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "hts",
+        "aliases": [
+          "HTS",
+          "hts"
+        ],
+        "extensions": [
+          ".hts"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hts",
+        "scopeName": "source.hts",
+        "path": "./syntaxes/hts.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "HTS Configuration",
+      "properties": {
+        "hts.lsp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable HTS Language Server Protocol support"
+        },
+        "hts.lsp.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to hts-lsp binary (empty = auto-detect)"
+        },
+        "hts.syntax.mode": {
+          "type": "string",
+          "default": "php-like",
+          "enum": [
+            "php-like",
+            "razor"
+          ],
+          "description": "Default syntax mode for .hts files"
+        },
+        "hts.lsp.enabledJsSupport": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable LSP for JS/TS/JSX/TSX files in hts-press projects"
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

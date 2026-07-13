@@ -1,0 +1,325 @@
+{
+  "scopeName": "source.hts",
+  "name": "HTS (Hyper Template Script)",
+  "patterns": [
+    { "include": "#sc-block" },
+    { "include": "#scts-block" },
+    { "include": "#script-server" },
+    { "include": "#script-api" },
+    { "include": "#script-client" },
+    { "include": "#script-mix" },
+    { "include": "#php-tag" },
+    { "include": "#razor-keyword" },
+    { "include": "#at-expression" },
+    { "include": "#dollar-expression" },
+    { "include": "#html-content" }
+  ],
+  "repository": {
+    "sc-block": {
+      "name": "meta.embedded.block.hts",
+      "begin": "(<sc>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.hts" }
+      },
+      "end": "(</sc>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.hts" }
+      },
+      "patterns": [
+        { "include": "#js-code" }
+      ]
+    },
+    "scts-block": {
+      "name": "meta.embedded.block.typescript.hts",
+      "begin": "(<scts>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.hts" }
+      },
+      "end": "(</scts>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.hts" }
+      },
+      "patterns": [
+        { "include": "#ts-code" }
+      ]
+    },
+    "script-api": {
+      "name": "meta.embedded.block.javascript.api.hts",
+      "begin": "(<script\\s+api>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.hts" }
+      },
+      "end": "(</script>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.hts" }
+      },
+      "patterns": [
+        { "include": "#js-code" }
+      ]
+    },
+    "script-client": {
+      "name": "meta.embedded.block.javascript.client.hts",
+      "begin": "(<script\\s+client>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.hts" }
+      },
+      "end": "(</script>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.hts" }
+      },
+      "patterns": [
+        { "include": "#js-code" }
+      ]
+    },
+    "script-server": {
+      "name": "meta.embedded.block.javascript.hts",
+      "begin": "(<script\\s+server>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.hts" }
+      },
+      "end": "(</script>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.hts" }
+      },
+      "patterns": [
+        { "include": "#js-code" }
+      ]
+    },
+    "script-mix": {
+      "name": "meta.embedded.block.javascript.mix.hts",
+      "begin": "(<script\\s+mix>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.hts" }
+      },
+      "end": "(</script>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.hts" }
+      },
+      "patterns": [
+        { "include": "#js-code" },
+        { "include": "#at-expression" }
+      ]
+    },
+    "at-expression": {
+      "name": "meta.expression.server-side.hts",
+      "match": "(@@\\{)([^}]*)(\\})",
+      "captures": {
+        "1": { "name": "punctuation.definition.expression.begin.hts" },
+        "2": { "name": "source.js.embedded.hts" },
+        "3": { "name": "punctuation.definition.expression.end.hts" }
+      }
+    },
+    "dollar-expression": {
+      "name": "meta.expression.api-call.hts",
+      "match": "(\\$\\$\\{)([^}]*)(\\})",
+      "captures": {
+        "1": { "name": "punctuation.definition.expression.api.begin.hts" },
+        "2": { "name": "source.js.embedded.hts" },
+        "3": { "name": "punctuation.definition.expression.api.end.hts" }
+      }
+    },
+    "php-tag": {
+      "name": "meta.tag.php.hts",
+      "match": "<\\?(php|=)?\\s?|\\?>",
+      "captures": {
+        "0": { "name": "punctuation.definition.tag.php.hts" }
+      }
+    },
+    "razor-keyword": {
+      "name": "keyword.control.razor.hts",
+      "match": "\\B@(if|else\\s+if|else|foreach|for|while|switch|case|default|code|using|try|catch|finally|lock|do)\\b"
+    },
+    "html-content": {
+      "patterns": [
+        { "include": "#html-tag" },
+        { "include": "#html-comment" },
+        { "include": "#html-entity" }
+      ]
+    },
+    "html-tag": {
+      "patterns": [
+        {
+          "name": "meta.tag.block.any.html",
+          "begin": "(<)([a-zA-Z][a-zA-Z0-9-]*)(?=.*?>)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.html" }
+          },
+          "end": "(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.end.html" }
+          },
+          "patterns": [
+            { "include": "#html-attribute" }
+          ]
+        },
+        {
+          "name": "meta.tag.block.any.html",
+          "match": "(</)([a-zA-Z][a-zA-Z0-9-]*)(>)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.html" },
+            "3": { "name": "punctuation.definition.tag.end.html" }
+          }
+        }
+      ]
+    },
+    "html-attribute": {
+      "name": "meta.attribute.html",
+      "match": "([a-zA-Z\\-]+)(=)(\"[^\"]*\"|'[^']*'|\\S+)",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.html" },
+        "2": { "name": "punctuation.separator.key-value.html" },
+        "3": { "name": "string.quoted.html" }
+      }
+    },
+    "html-comment": {
+      "name": "comment.block.html",
+      "begin": "<!--",
+      "end": "-->"
+    },
+    "html-entity": {
+      "name": "constant.character.entity.html",
+      "match": "&[a-zA-Z]+;|&#\\d+;|&#x[0-9a-fA-F]+;"
+    },
+    "js-code": {
+      "patterns": [
+        { "include": "#js-keyword" },
+        { "include": "#js-string" },
+        { "include": "#js-number" },
+        { "include": "#js-comment" },
+        { "include": "#js-function" },
+        { "include": "#js-php-global" },
+        { "include": "#js-hts-builtin" },
+        { "include": "#js-hts-press-api" },
+        { "include": "#js-variable" },
+        { "include": "#js-operator" },
+        { "include": "#js-punctuation" }
+      ]
+    },
+    "ts-code": {
+      "patterns": [
+        { "include": "#js-keyword" },
+        { "include": "#js-string" },
+        { "include": "#js-number" },
+        { "include": "#js-comment" },
+        { "include": "#js-function" },
+        { "include": "#js-php-global" },
+        { "include": "#js-hts-builtin" },
+        { "include": "#js-hts-press-api" },
+        { "include": "#js-variable" },
+        { "include": "#js-operator" },
+        { "include": "#js-punctuation" },
+        { "include": "#ts-type" }
+      ]
+    },
+    "ts-type": {
+      "name": "support.type.ts",
+      "match": "\\b(string|number|boolean|any|void|never|null|undefined|object|Array|Map|Set|Promise|Record|Partial|Required|Readonly|Pick|Omit|Exclude|Extract|NonNullable|ReturnType|InstanceType)\\b"
+    },
+    "js-keyword": {
+      "name": "keyword.control.js",
+      "match": "\\b(if|else|for|while|do|switch|case|break|continue|return|function|var|let|const|class|new|this|typeof|instanceof|try|catch|finally|throw|async|await|yield|import|export|default|from|of|in|delete|void|with|debugger|super|extends|static|get|set)\\b"
+    },
+    "js-string": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.js",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.js", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.double.js",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.js", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.template.js",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            { "name": "constant.character.escape.js", "match": "\\\\." },
+            {
+              "name": "meta.template.expression.js",
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "patterns": [
+                { "include": "#js-code" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "js-number": {
+      "name": "constant.numeric.js",
+      "match": "\\b(0[xX][0-9a-fA-F]+|0[oO][0-7]+|0[bB][01]+|\\d+\\.?\\d*([eE][+-]?\\d+)?)\\b"
+    },
+    "js-comment": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.js",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.js",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "js-function": {
+      "name": "entity.name.function.js",
+      "match": "\\b([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*(?=\\()"
+    },
+    "js-php-global": {
+      "name": "variable.other.global.php-like.hts",
+      "match": "\\$(_(GET|POST|SERVER|REQUEST|COOKIE|SESSION|FILES))\\b",
+      "captures": {
+        "1": { "name": "variable.other.global.php-like.hts" }
+      }
+    },
+    "js-hts-builtin": {
+      "name": "support.function.builtin.hts",
+      "match": "\\b(echo|include|require|__esc|__lit|__raw|__render_slot|__scope_css|__scope_html)\\b"
+    },
+    "js-hts-press-api": {
+      "name": "support.function.hts-press.hts",
+      "match": "\\b(htsPress|wp_get_current_user|wp_head|wp_footer|wp_body_open|the_content|the_title|the_excerpt|the_permalink|the_date|get_the_date|wp_nav_menu|wp_get_nav_menu|get_sidebar|get_search_form|get_header|get_footer|get_template_part|wp_enqueue_script|wp_enqueue_style|add_action|add_filter|apply_filters|do_action|is_single|is_home|is_archive|is_search|is_404|is_category|is_tag|is_user_logged_in|esc_html|esc_attr|esc_url|paginate_links|setup_query|get_option|getConfig|getPost|getPosts|getPages|getPage|getCategories|getTags|getTheme|getPlugins|home_url|theme_url|get_comments|get_adjacent_post|get_posts_by_category|get_posts_by_tag|search_posts|get_archive|has_nav_menu|getCsrfToken)\\b"
+    },
+    "js-variable": {
+      "name": "variable.other.readwrite.js",
+      "match": "\\b(__request|__response)\\b"
+    },
+    "js-operator": {
+      "name": "keyword.operator.js",
+      "match": "(===|!==|==|!=|<=|>=|&&|\\|\\||\\+\\+|--|<<|>>|>>>|\\*\\*|[+\\-*/%&|^~<>!=])"
+    },
+    "js-punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.js",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.js",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.block.begin.js",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.block.end.js",
+          "match": "\\}"
+        }
+      ]
+    }
+  }
+}

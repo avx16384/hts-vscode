@@ -1,0 +1,48 @@
+{
+  "comments": {
+    "blockComment": ["<sc>", "</sc>"],
+    "lineComment": "//"
+  },
+  "brackets": [
+    ["<sc>", "</sc>"],
+    ["<scts>", "</scts>"],
+    ["<script server>", "</script>"],
+    ["<script mix>", "</script>"],
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "<sc>", "close": "</sc>" },
+    { "open": "<scts>", "close": "</scts>" },
+    { "open": "<script server>", "close": "</script>" },
+    { "open": "<script mix>", "close": "</script>" },
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "`", "close": "`", "notIn": ["string", "comment"] },
+    { "open": "/**", "close": " */", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["'", "'"],
+    ["\"", "\""],
+    ["`", "`"],
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["<", ">"]
+  ],
+  "folding": {
+    "markers": {
+      "start": "<(sc|scts|script\\s+(server|mix))>",
+      "end": "<\\/(sc|scts|script)>"
+    }
+  },
+  "indentationRules": {
+    "increaseIndentPattern": "(\\{[^\"']*$)|(<(sc|scts|script\\s+(server|mix))>)",
+    "decreaseIndentPattern": "^\\s*\\}|<\\/(sc|scts|script)>"
+  },
+  "wordPattern": "(@@\\{[^}]*\\}|\\$_(GET|POST|SERVER|REQUEST|COOKIE|SESSION|FILES)|__[a-zA-Z_]+|[a-zA-Z_$][a-zA-Z0-9_$]*)"
+}
